@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="80" fill="#0c0805"/>
+
+  <!-- Outer gold border frame -->
+  <rect x="18" y="18" width="476" height="476" rx="68" fill="none" stroke="#8b6914" stroke-width="3"/>
+  <rect x="26" y="26" width="460" height="460" rx="62" fill="none" stroke="#c9a22744" stroke-width="1"/>
+
+  <!-- Corner bracket ornaments -->
+  <!-- TL -->
+  <path d="M44 44 L100 44 L100 52 L52 52 L52 100 L44 100 Z" fill="#8b6914"/>
+  <line x1="44" y1="44" x2="100" y2="44" stroke="#c9a227" stroke-width="2"/>
+  <line x1="44" y1="44" x2="44" y2="100" stroke="#c9a227" stroke-width="2"/>
+  <!-- TR -->
+  <path d="M468 44 L412 44 L412 52 L460 52 L460 100 L468 100 Z" fill="#8b6914"/>
+  <line x1="468" y1="44" x2="412" y2="44" stroke="#c9a227" stroke-width="2"/>
+  <line x1="468" y1="44" x2="468" y2="100" stroke="#c9a227" stroke-width="2"/>
+  <!-- BL -->
+  <path d="M44 468 L100 468 L100 460 L52 460 L52 412 L44 412 Z" fill="#8b6914"/>
+  <line x1="44" y1="468" x2="100" y2="468" stroke="#c9a227" stroke-width="2"/>
+  <line x1="44" y1="468" x2="44" y2="412" stroke="#c9a227" stroke-width="2"/>
+  <!-- BR -->
+  <path d="M468 468 L412 468 L412 460 L460 460 L460 412 L468 412 Z" fill="#8b6914"/>
+  <line x1="468" y1="468" x2="412" y2="468" stroke="#c9a227" stroke-width="2"/>
+  <line x1="468" y1="468" x2="468" y2="412" stroke="#c9a227" stroke-width="2"/>
+
+  <!-- Top ornament line -->
+  <line x1="110" y1="148" x2="402" y2="148" stroke="#3a2800" stroke-width="1.5"/>
+  <polygon points="256,136 264,148 256,160 248,148" fill="#8b6914"/>
+
+  <!-- SKULL -->
+  <!-- Cranium -->
+  <ellipse cx="256" cy="218" rx="118" ry="108" fill="#8b6914"/>
+  <!-- Cranium highlight sheen -->
+  <ellipse cx="230" cy="180" rx="50" ry="35" fill="#c9a22722"/>
+
+  <!-- Jaw / mandible -->
+  <rect x="148" y="306" width="218" height="72" rx="14" fill="#8b6914"/>
+
+  <!-- Jaw teeth gaps -->
+  <rect x="168" y="310" width="38" height="62" rx="6" fill="#0c0805"/>
+  <rect x="218" y="310" width="38" height="62" rx="6" fill="#0c0805"/>
+  <rect x="268" y="310" width="38" height="62" rx="6" fill="#0c0805"/>
+  <rect x="318" y="310" width="38" height="62" rx="6" fill="#0c0805"/>
+
+  <!-- Eye sockets -->
+  <ellipse cx="200" cy="215" rx="44" ry="46" fill="#0c0805"/>
+  <ellipse cx="312" cy="215" rx="44" ry="46" fill="#0c0805"/>
+
+  <!-- Eye socket inner glow -->
+  <ellipse cx="200" cy="215" rx="36" ry="38" fill="#100d05"/>
+  <ellipse cx="312" cy="215" rx="36" ry="38" fill="#100d05"/>
+
+  <!-- Nasal cavity -->
+  <path d="M238 268 Q256 255 274 268 L266 292 Q256 298 246 292 Z" fill="#0c0805"/>
+
+  <!-- Cheekbone detail lines -->
+  <path d="M150 230 Q175 260 165 290" stroke="#6b4f0f" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <path d="M362 230 Q337 260 347 290" stroke="#6b4f0f" stroke-width="2.5" fill="none" opacity="0.6"/>
+
+  <!-- Crown cracks -->
+  <path d="M256 118 L248 155 L260 178" stroke="#6b4f0f" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M300 125 L292 162" stroke="#6b4f0f" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+  <!-- Bottom ornament line -->
+  <line x1="110" y1="400" x2="402" y2="400" stroke="#3a2800" stroke-width="1.5"/>
+  <polygon points="256,388 264,400 256,412 248,400" fill="#8b6914"/>
+
+  <!-- "KC" or cross motif below skull -->
+  <text x="256" y="450" font-family="serif" font-size="28" font-weight="bold"
+        fill="#5a3f00" text-anchor="middle" letter-spacing="12">☩ KC ☩</text>
+</svg>

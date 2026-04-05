@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KillClock" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0c0805" />
+  <title>KillClock</title>
+
+  <!-- PWA Manifest inlined as blob via JS (see bottom of body) -->
+  <link id="manifest-link" rel="manifest" href="manifest.json" />
+
+  <!-- Apple Touch Icon (inline SVG encoded) -->
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iODAiIGZpbGw9IiMwYzA4MDUiLz4KCiAgPCEtLSBPdXRlciBnb2xkIGJvcmRlciBmcmFtZSAtLT4KICA8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSI0NzYiIGhlaWdodD0iNDc2IiByeD0iNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhiNjkxNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHJlY3QgeD0iMjYiIHk9IjI2IiB3aWR0aD0iNDYwIiBoZWlnaHQ9IjQ2MCIgcng9IjYyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWEyMjc0NCIgc3Ryb2tlLXdpZHRoPSIxIi8+CgogIDwhLS0gQ29ybmVyIGJyYWNrZXQgb3JuYW1lbnRzIC0tPgogIDwhLS0gVEwgLS0+CiAgPHBhdGggZD0iTTQ0IDQ0IEwxMDAgNDQgTDEwMCA1MiBMNTIgNTIgTDUyIDEwMCBMNDQgMTAwIFoiIGZpbGw9IiM4YjY5MTQiLz4KICA8bGluZSB4MT0iNDQiIHkxPSI0NCIgeDI9IjEwMCIgeTI9IjQ0IiBzdHJva2U9IiNjOWEyMjciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSI0NCIgeTE9IjQ0IiB4Mj0iNDQiIHkyPSIxMDAiIHN0cm9rZT0iI2M5YTIyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBUUiAtLT4KICA8cGF0aCBkPSJNNDY4IDQ0IEw0MTIgNDQgTDQxMiA1MiBMNDYwIDUyIEw0NjAgMTAwIEw0NjggMTAwIFoiIGZpbGw9IiM4YjY5MTQiLz4KICA8bGluZSB4MT0iNDY4IiB5MT0iNDQiIHgyPSI0MTIiIHkyPSI0NCIgc3Ryb2tlPSIjYzlhMjI3IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iNDY4IiB5MT0iNDQiIHgyPSI0NjgiIHkyPSIxMDAiIHN0cm9rZT0iI2M5YTIyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBCTCAtLT4KICA8cGF0aCBkPSJNNDQgNDY4IEwxMDAgNDY4IEwxMDAgNDYwIEw1MiA0NjAgTDUyIDQxMiBMNDQgNDEyIFoiIGZpbGw9IiM4YjY5MTQiLz4KICA8bGluZSB4MT0iNDQiIHkxPSI0NjgiIHgyPSIxMDAiIHkyPSI0NjgiIHN0cm9rZT0iI2M5YTIyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjQ0IiB5MT0iNDY4IiB4Mj0iNDQiIHkyPSI0MTIiIHN0cm9rZT0iI2M5YTIyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBCUiAtLT4KICA8cGF0aCBkPSJNNDY4IDQ2OCBMNDEyIDQ2OCBMNDEyIDQ2MCBMNDYwIDQ2MCBMNDYwIDQxMiBMNDY4IDQxMiBaIiBmaWxsPSIjOGI2OTE0Ii8+CiAgPGxpbmUgeDE9IjQ2OCIgeTE9IjQ2OCIgeDI9IjQxMiIgeTI9IjQ2OCIgc3Ryb2tlPSIjYzlhMjI3IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iNDY4IiB5MT0iNDY4IiB4Mj0iNDY4IiB5Mj0iNDEyIiBzdHJva2U9IiNjOWEyMjciIHN0cm9rZS13aWR0aD0iMiIvPgoKICA8IS0tIFRvcCBvcm5hbWVudCBsaW5lIC0tPgogIDxsaW5lIHgxPSIxMTAiIHkxPSIxNDgiIHgyPSI0MDIiIHkyPSIxNDgiIHN0cm9rZT0iIzNhMjgwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cG9seWdvbiBwb2ludHM9IjI1NiwxMzYgMjY0LDE0OCAyNTYsMTYwIDI0OCwxNDgiIGZpbGw9IiM4YjY5MTQiLz4KCiAgPCEtLSBTS1VMTCAtLT4KICA8IS0tIENyYW5pdW0gLS0+CiAgPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIxOCIgcng9IjExOCIgcnk9IjEwOCIgZmlsbD0iIzhiNjkxNCIvPgogIDwhLS0gQ3Jhbml1bSBoaWdobGlnaHQgc2hlZW4gLS0+CiAgPGVsbGlwc2UgY3g9IjIzMCIgY3k9IjE4MCIgcng9IjUwIiByeT0iMzUiIGZpbGw9IiNjOWEyMjcyMiIvPgoKICA8IS0tIEphdyAvIG1hbmRpYmxlIC0tPgogIDxyZWN0IHg9IjE0OCIgeT0iMzA2IiB3aWR0aD0iMjE4IiBoZWlnaHQ9IjcyIiByeD0iMTQiIGZpbGw9IiM4YjY5MTQiLz4KCiAgPCEtLSBKYXcgdGVldGggZ2FwcyAtLT4KICA8cmVjdCB4PSIxNjgiIHk9IjMxMCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjYyIiByeD0iNiIgZmlsbD0iIzBjMDgwNSIvPgogIDxyZWN0IHg9IjIxOCIgeT0iMzEwIiB3aWR0aD0iMzgiIGhlaWdodD0iNjIiIHJ4PSI2IiBmaWxsPSIjMGMwODA1Ii8+CiAgPHJlY3QgeD0iMjY4IiB5PSIzMTAiIHdpZHRoPSIzOCIgaGVpZ2h0PSI2MiIgcng9IjYiIGZpbGw9IiMwYzA4MDUiLz4KICA8cmVjdCB4PSIzMTgiIHk9IjMxMCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjYyIiByeD0iNiIgZmlsbD0iIzBjMDgwNSIvPgoKICA8IS0tIEV5ZSBzb2NrZXRzIC0tPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMTUiIHJ4PSI0NCIgcnk9IjQ2IiBmaWxsPSIjMGMwODA1Ii8+CiAgPGVsbGlwc2UgY3g9IjMxMiIgY3k9IjIxNSIgcng9IjQ0IiByeT0iNDYiIGZpbGw9IiMwYzA4MDUiLz4KCiAgPCEtLSBFeWUgc29ja2V0IGlubmVyIGdsb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIxNSIgcng9IjM2IiByeT0iMzgiIGZpbGw9IiMxMDBkMDUiLz4KICA8ZWxsaXBzZSBjeD0iMzEyIiBjeT0iMjE1IiByeD0iMzYiIHJ5PSIzOCIgZmlsbD0iIzEwMGQwNSIvPgoKICA8IS0tIE5hc2FsIGNhdml0eSAtLT4KICA8cGF0aCBkPSJNMjM4IDI2OCBRMjU2IDI1NSAyNzQgMjY4IEwyNjYgMjkyIFEyNTYgMjk4IDI0NiAyOTIgWiIgZmlsbD0iIzBjMDgwNSIvPgoKICA8IS0tIENoZWVrYm9uZSBkZXRhaWwgbGluZXMgLS0+CiAgPHBhdGggZD0iTTE1MCAyMzAgUTE3NSAyNjAgMTY1IDI5MCIgc3Ryb2tlPSIjNmI0ZjBmIiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC42Ii8+CiAgPHBhdGggZD0iTTM2MiAyMzAgUTMzNyAyNjAgMzQ3IDI5MCIgc3Ryb2tlPSIjNmI0ZjBmIiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC42Ii8+CgogIDwhLS0gQ3Jvd24gY3JhY2tzIC0tPgogIDxwYXRoIGQ9Ik0yNTYgMTE4IEwyNDggMTU1IEwyNjAgMTc4IiBzdHJva2U9IiM2YjRmMGYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTTMwMCAxMjUgTDI5MiAxNjIiIHN0cm9rZT0iIzZiNGYwZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNSIvPgoKICA8IS0tIEJvdHRvbSBvcm5hbWVudCBsaW5lIC0tPgogIDxsaW5lIHgxPSIxMTAiIHkxPSI0MDAiIHgyPSI0MDIiIHkyPSI0MDAiIHN0cm9rZT0iIzNhMjgwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cG9seWdvbiBwb2ludHM9IjI1NiwzODggMjY0LDQwMCAyNTYsNDEyIDI0OCw0MDAiIGZpbGw9IiM4YjY5MTQiLz4KCiAgPCEtLSAiS0MiIG9yIGNyb3NzIG1vdGlmIGJlbG93IHNrdWxsIC0tPgogIDx0ZXh0IHg9IjI1NiIgeT0iNDUwIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSJib2xkIgogICAgICAgIGZpbGw9IiM1YTNmMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxMiI+4pipIEtDIOKYqTwvdGV4dD4KPC9zdmc+Cg==" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #0c0805;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+
+    #app {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      background: #0c0805;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── DIAGONAL HATCH BACKGROUND ── */
+    #app::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.018;
+      background-image: repeating-linear-gradient(
+        45deg, #c9a227, #c9a227 1px, transparent 1px, transparent 20px
+      );
+      z-index: 0;
+    }
+
+    /* ── PLAYER BUTTONS ── */
+    .kt-btn {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s, box-shadow 0.3s;
+      flex-shrink: 0;
+      min-height: 96px;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .kt-btn.top { transform: rotate(180deg); }
+
+    .kt-btn-inner {
+      padding: 22px 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kt-btn-label {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+    }
+
+    /* ACTIVE — golden */
+    .kt-btn.st-active {
+      background: radial-gradient(ellipse 100% 160% at 50% 110%, #1f1500 0%, #100d05 60%, #0c0a05 100%);
+      animation: btn-aureate 2.2s ease-in-out infinite;
+    }
+    .kt-btn.st-active .kt-btn-label { color: #f0c840; }
+    .kt-btn.st-active::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 8%; right: 8%; height: 2px;
+      background: linear-gradient(90deg, transparent, #c9a227cc, transparent);
+      box-shadow: 0 0 16px #c9a22788;
+    }
+    @keyframes btn-aureate {
+      0%,100% { box-shadow: 0 -4px 40px rgba(201,162,39,0.2) inset, 0 4px 0 #c9a22730; }
+      50%      { box-shadow: 0 -4px 60px rgba(201,162,39,0.38) inset, 0 4px 0 #c9a22760; }
+    }
+
+    /* INACTIVE — cold iron */
+    .kt-btn.st-inactive {
+      background: linear-gradient(180deg, #100d08 0%, #0c0a06 100%);
+    }
+    .kt-btn.st-inactive .kt-btn-label { color: #2e2212; }
+    .kt-btn.st-inactive::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 1px;
+      background: #1e1608;
+    }
+
+    /* PAUSED — crimson dim */
+    .kt-btn.st-paused {
+      background: linear-gradient(180deg, #0f0808 0%, #0a0606 100%);
+    }
+    .kt-btn.st-paused .kt-btn-label { color: #3a1818; }
+    .kt-btn.st-paused::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 1px;
+      background: #3a100866;
+    }
+
+    /* ── CENTER PANEL ── */
+    .center-panel {
+      width: 100%;
+      background: linear-gradient(180deg, #0f0c07 0%, #0d0b06 50%, #0f0c07 100%);
+      border-top: 1px solid #3a2a10;
+      border-bottom: 1px solid #3a2a10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 16px 16px;
+      gap: 9px;
+      position: relative;
+      z-index: 2;
+      flex-grow: 1;
+      justify-content: center;
+    }
+    .center-panel::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, #8b6914aa, transparent);
+    }
+    .center-panel::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, #8b6914aa, transparent);
+    }
+
+    /* Corner ornaments */
+    .panel-corner { position: absolute; pointer-events: none; opacity: 0.35; }
+    .panel-corner.pc-tl { top: 6px; left: 8px; }
+    .panel-corner.pc-tr { top: 6px; right: 8px; transform: scaleX(-1); }
+    .panel-corner.pc-bl { bottom: 6px; left: 8px; transform: scaleY(-1); }
+    .panel-corner.pc-br { bottom: 6px; right: 8px; transform: scale(-1,-1); }
+
+    /* ── TITLE ── */
+    .kt-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(0.52rem, 2vw, 0.78rem);
+      color: #6b4f0f;
+      letter-spacing: 0.36em;
+      text-align: center;
+    }
+
+    /* ── TIMER BLOCK ── */
+    .timer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .op-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      text-align: center;
+      transition: color 0.3s;
+    }
+    .op-label.ol-active  { color: #8b6914; }
+    .op-label.ol-inactive { color: #1e1808; }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-num {
+      font-family: 'Share Tech Mono', monospace;
+      line-height: 1;
+      text-align: center;
+      transition: font-size 0.35s cubic-bezier(0.34,1.4,0.64,1), color 0.3s;
+      min-width: 3ch;
+    }
+    .timer-num.tn-active {
+      font-size: clamp(3.8rem, 14vw, 7rem);
+      color: #f0c840;
+      text-shadow: 0 0 18px rgba(201,162,39,0.55), 0 0 40px rgba(201,162,39,0.22), 0 3px 0 #2a1e00;
+    }
+    .timer-num.tn-inactive {
+      font-size: clamp(1.7rem, 6vw, 3rem);
+      color: #2a1e0c;
+    }
+    .timer-num.tn-paused {
+      color: #4a2e2e;
+      animation: flicker-dead 3s ease-in-out infinite;
+    }
+    @keyframes flicker-dead {
+      0%,88%,100% { opacity: 1; }
+      92% { opacity: 0.4; }
+      96% { opacity: 0.75; }
+    }
+
+    /* ── STATUS LINE ── */
+    .kt-status {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.4rem, 1.4vw, 0.56rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #2a1e0c;
+      transition: color 0.3s;
+    }
+    .kt-status.s-paused {
+      animation: blood-pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes blood-pulse {
+      0%,100% { color: #6b0000; }
+      50% { color: #cc1100; text-shadow: 0 0 10px #cc110044; }
+    }
+
+    /* ── CONTROLS ROW ── */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Pause — hexagonal clip */
+    .pause-btn {
+      background: linear-gradient(135deg, #1c1508 0%, #110e04 100%);
+      border: 1px solid #8b6914;
+      color: #c9a227;
+      padding: 9px 28px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .pause-btn:active:not(:disabled) {
+      background: linear-gradient(135deg, #2a1e0a 0%, #1a1408 100%);
+      color: #f0c840;
+    }
+    .pause-btn.btn-paused {
+      background: linear-gradient(135deg, #1e0808 0%, #120505 100%);
+      border-color: #8b0000;
+      color: #cc3333;
+      animation: paused-btn-glow 1.5s ease-in-out infinite;
+    }
+    @keyframes paused-btn-glow {
+      0%,100% { box-shadow: 0 0 8px rgba(139,0,0,0.3); }
+      50%      { box-shadow: 0 0 22px rgba(204,17,0,0.55); }
+    }
+    .pause-btn:disabled { opacity: 0.18; cursor: not-allowed; }
+
+    /* Reset */
+    .reset-btn {
+      background: transparent;
+      border: 1px solid #2a1a08;
+      color: #3d2810;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      clip-path: polygon(7px 0%, calc(100% - 7px) 0%, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0% 50%);
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .reset-btn:active {
+      border-color: #8b0000;
+      color: #cc1100;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TOP BUTTON — OPERATIVE I -->
+  <button id="btn0" class="kt-btn top st-active" onclick="handlePress(0)">
+    <div class="kt-btn-inner">
+      <svg width="22" height="22" viewBox="0 0 100 100" style="opacity:0.65;flex-shrink:0">
+        <ellipse cx="50" cy="42" rx="32" ry="30" fill="#8b6914"/>
+        <rect x="28" y="62" width="44" height="18" rx="4" fill="#8b6914"/>
+        <rect x="35" y="65" width="10" height="15" rx="2" fill="#100d05"/>
+        <rect x="55" y="65" width="10" height="15" rx="2" fill="#100d05"/>
+        <ellipse cx="37" cy="40" rx="10" ry="11" fill="#100d05"/>
+        <ellipse cx="63" cy="40" rx="10" ry="11" fill="#100d05"/>
+        <path d="M44 58 Q50 54 56 58" stroke="#100d05" stroke-width="2.5" fill="none"/>
+      </svg>
+      <span class="kt-btn-label" id="lbl0">⚔  STRIKE NOW  ⚔</span>
+    </div>
+  </button>
+
+  <!-- CENTER PANEL -->
+  <div class="center-panel">
+
+    <!-- Corner ornaments -->
+    <div class="panel-corner pc-tl"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M2 2 L14 2 L14 4 L4 4 L4 14 L2 14 Z" fill="#8b6914"/></svg></div>
+    <div class="panel-corner pc-tr"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M2 2 L14 2 L14 4 L4 4 L4 14 L2 14 Z" fill="#8b6914"/></svg></div>
+    <div class="panel-corner pc-bl"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M2 2 L14 2 L14 4 L4 4 L4 14 L2 14 Z" fill="#8b6914"/></svg></div>
+    <div class="panel-corner pc-br"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M2 2 L14 2 L14 4 L4 4 L4 14 L2 14 Z" fill="#8b6914"/></svg></div>
+
+    <div class="kt-title">☩ Kill Team · Tactical Clock ☩</div>
+
+    <!-- Ornamental divider -->
+    <svg width="280" height="14" viewBox="0 0 280 14" style="max-width:90%">
+      <line x1="0" y1="7" x2="110" y2="7" stroke="#3a2800" stroke-width="1"/>
+      <polygon points="116,7 122,2 128,7 122,12" fill="#5a3f00"/>
+      <polygon points="128,7 133,3 138,7 133,11" fill="#4a3200" opacity="0.7"/>
+      <polygon points="138,7 142,4 146,7 142,10" fill="#3a2800" opacity="0.5"/>
+      <line x1="146" y1="7" x2="280" y2="7" stroke="#3a2800" stroke-width="1"/>
+    </svg>
+
+    <!-- Operative I timer -->
+    <div class="timer-block">
+      <span class="op-label ol-active" id="oplabel0">◈  Operative I  ◈</span>
+      <div class="timer-row">
+        <svg width="26" height="26" viewBox="0 0 32 32" style="opacity:0.55;flex-shrink:0">
+          <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="#8b6914"/>
+          <path d="M2 2 L14 2" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+          <path d="M2 2 L2 14" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+        </svg>
+        <div class="timer-num tn-active" id="time0">00.0</div>
+        <svg width="26" height="26" viewBox="0 0 32 32" style="opacity:0.55;flex-shrink:0;transform:scaleX(-1)">
+          <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="#8b6914"/>
+          <path d="M2 2 L14 2" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+          <path d="M2 2 L2 14" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-row">
+      <button class="pause-btn" id="pauseBtn" onclick="handlePause()" disabled>⏸ Halt</button>
+      <button class="reset-btn" onclick="handleReset()">↺ Purge</button>
+    </div>
+
+    <!-- Status -->
+    <div class="kt-status" id="statusTxt">AWAIT YOUR ORDERS, COMMANDER</div>
+
+    <!-- Operative II timer -->
+    <div class="timer-block">
+      <div class="timer-row">
+        <svg width="26" height="26" viewBox="0 0 32 32" style="opacity:0.55;flex-shrink:0">
+          <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="#8b6914"/>
+          <path d="M2 2 L14 2" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+          <path d="M2 2 L2 14" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+        </svg>
+        <div class="timer-num tn-inactive" id="time1">00.0</div>
+        <svg width="26" height="26" viewBox="0 0 32 32" style="opacity:0.55;flex-shrink:0;transform:scaleX(-1)">
+          <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="#8b6914"/>
+          <path d="M2 2 L14 2" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+          <path d="M2 2 L2 14" stroke="#c9a227" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
+      <span class="op-label ol-inactive" id="oplabel1">◈  Operative II  ◈</span>
+    </div>
+
+    <!-- Ornamental divider -->
+    <svg width="280" height="14" viewBox="0 0 280 14" style="max-width:90%">
+      <line x1="0" y1="7" x2="110" y2="7" stroke="#3a2800" stroke-width="1"/>
+      <polygon points="116,7 122,2 128,7 122,12" fill="#5a3f00"/>
+      <polygon points="128,7 133,3 138,7 133,11" fill="#4a3200" opacity="0.7"/>
+      <polygon points="138,7 142,4 146,7 142,10" fill="#3a2800" opacity="0.5"/>
+      <line x1="146" y1="7" x2="280" y2="7" stroke="#3a2800" stroke-width="1"/>
+    </svg>
+
+  </div>
+
+  <!-- BOTTOM BUTTON — OPERATIVE II -->
+  <button id="btn1" class="kt-btn bottom st-inactive" onclick="handlePress(1)">
+    <div class="kt-btn-inner">
+      <svg width="22" height="22" viewBox="0 0 100 100" style="opacity:0.65;flex-shrink:0">
+        <ellipse cx="50" cy="42" rx="32" ry="30" fill="#8b6914"/>
+        <rect x="28" y="62" width="44" height="18" rx="4" fill="#8b6914"/>
+        <rect x="35" y="65" width="10" height="15" rx="2" fill="#100d05"/>
+        <rect x="55" y="65" width="10" height="15" rx="2" fill="#100d05"/>
+        <ellipse cx="37" cy="40" rx="10" ry="11" fill="#100d05"/>
+        <ellipse cx="63" cy="40" rx="10" ry="11" fill="#100d05"/>
+        <path d="M44 58 Q50 54 56 58" stroke="#100d05" stroke-width="2.5" fill="none"/>
+      </svg>
+      <span class="kt-btn-label" id="lbl1">·  STAND BY  ·</span>
+    </div>
+  </button>
+
+</div>
+
+<script>
+  // ── STATE ──
+  let times = [0, 0];
+  let active = null;   // null | 0 | 1
+  let running = false;
+  let paused = false;
+  let rafId = null;
+  let lastTick = null;
+
+  // ── FORMAT ──
+  function fmt(ms) {
+    const tot = Math.floor(ms / 1000);
+    const m = Math.floor(tot / 60);
+    const s = tot % 60;
+    const t = Math.floor((ms % 1000) / 100);
+    if (m > 0) return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    return String(s).padStart(2,'0') + '.' + t;
+  }
+
+  // ── TICK ──
+  function tick(now) {
+    if (!running || paused || active === null) return;
+    if (lastTick !== null) {
+      times[active] += now - lastTick;
+    }
+    lastTick = now;
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startTicking() {
+    if (rafId) cancelAnimationFrame(rafId);
+    lastTick = null;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopTicking() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    lastTick = null;
+  }
+
+  // ── HANDLERS ──
+  function handlePress(player) {
+    if (paused) return;
+    if (active === null) {
+      // first press — start opponent's clock
+      active = player === 0 ? 1 : 0;
+      running = true;
+      document.getElementById('pauseBtn').disabled = false;
+      playButtonPress();
+      startTicking();
+    } else {
+      if (active !== player) return;
+      active = player === 0 ? 1 : 0;
+      playButtonPress();
+      startTicking();
+    }
+    render();
+  }
+
+  function handlePause() {
+    if (active === null) return;
+    if (paused) {
+      paused = false;
+      playResume();
+      startTicking();
+    } else {
+      paused = true;
+      playPause();
+      stopTicking();
+    }
+    render();
+  }
+
+  function handleReset() {
+    stopTicking();
+    times = [0, 0];
+    active = null;
+    running = false;
+    paused = false;
+    playReset();
+    document.getElementById('pauseBtn').disabled = true;
+    render();
+  }
+
+  // ── RENDER ──
+  function render() {
+    // timers
+    document.getElementById('time0').textContent = fmt(times[0]);
+    document.getElementById('time1').textContent = fmt(times[1]);
+
+    const p0active = !paused && (active === null ? true : active === 0);
+    const p1active = !paused && active === 1;
+
+    // timer classes
+    setTimerClass('time0', p0active);
+    setTimerClass('time1', p1active);
+
+    // op labels
+    setLabelClass('oplabel0', p0active);
+    setLabelClass('oplabel1', p1active);
+
+    // buttons
+    setBtnClass('btn0', 'lbl0', p0active, paused, active === null ? true : active === 0);
+    setBtnClass('btn1', 'lbl1', p1active, paused, active === 1);
+
+    // pause button
+    const pb = document.getElementById('pauseBtn');
+    if (paused) {
+      pb.classList.add('btn-paused');
+      pb.textContent = '▶ Resume';
+    } else {
+      pb.classList.remove('btn-paused');
+      pb.textContent = '⏸ Halt';
+    }
+
+    // status
+    const st = document.getElementById('statusTxt');
+    if (active === null) {
+      st.textContent = 'AWAIT YOUR ORDERS, COMMANDER';
+      st.classList.remove('s-paused');
+    } else if (paused) {
+      st.textContent = '⸸  OPERATIONS SUSPENDED  ⸸';
+      st.classList.add('s-paused');
+    } else {
+      st.textContent = `OPERATIVE ${active + 1} — ENGAGING THE ENEMY`;
+      st.classList.remove('s-paused');
+    }
+  }
+
+  function setTimerClass(id, isActive) {
+    const el = document.getElementById(id);
+    el.classList.remove('tn-active','tn-inactive','tn-paused');
+    if (paused) el.classList.add('tn-paused');
+    else if (isActive) el.classList.add('tn-active');
+    else el.classList.add('tn-inactive');
+  }
+
+  function setLabelClass(id, isActive) {
+    const el = document.getElementById(id);
+    el.classList.remove('ol-active','ol-inactive');
+    el.classList.add(isActive ? 'ol-active' : 'ol-inactive');
+  }
+
+  function setBtnClass(btnId, lblId, isActive, isPaused, wasActive) {
+    const btn = document.getElementById(btnId);
+    btn.classList.remove('st-active','st-inactive','st-paused');
+    if (isPaused) btn.classList.add('st-paused');
+    else if (isActive) btn.classList.add('st-active');
+    else btn.classList.add('st-inactive');
+
+    const lbl = document.getElementById(lblId);
+    if (isPaused) lbl.textContent = '· SUSPENDED ·';
+    else if (isActive) lbl.textContent = '⚔  STRIKE NOW  ⚔';
+    else lbl.textContent = '·  STAND BY  ·';
+  }
+
+  // ══════════════════════════════════════════════════
+  // ── AUDIO ENGINE (Web Audio API — no files needed) ──
+  // ══════════════════════════════════════════════════
+  let audioCtx = null;
+  let audioUnlocked = false;
+
+  function getCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+  }
+
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    const ctx = getCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const buf = ctx.createBuffer(1,1,22050);
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.connect(ctx.destination); src.start(0);
+    audioUnlocked = true;
+    setTimeout(playStartupDrone, 200);
+    document.removeEventListener('touchstart', unlockAudio);
+    document.removeEventListener('mousedown', unlockAudio);
+  }
+  document.addEventListener('touchstart', unlockAudio, {once:true});
+  document.addEventListener('mousedown', unlockAudio, {once:true});
+
+  function mg() {
+    const ctx = getCtx();
+    const g = ctx.createGain(); g.gain.value = 0.72; g.connect(ctx.destination); return g;
+  }
+
+  function osc(type, freq, t0, dur, peak, ctx, dest) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(peak, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(dest); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+
+  function noise(t0, dur, peak, ctx, dest, hp=400) {
+    const len = Math.floor(ctx.sampleRate * (dur + 0.05));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i=0; i<len; i++) d[i] = Math.random()*2-1;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value = hp;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(peak, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(dest); src.start(t0); src.stop(t0 + dur + 0.05);
+  }
+
+  // 1) STARTUP DRONE — ominous 5-second void rumble
+  function playStartupDrone() {
+    const ctx = getCtx();
+    if (ctx.state === 'suspended') { ctx.resume().then(playStartupDrone); return; }
+    const now = ctx.currentTime, bus = mg();
+
+    // Sub-bass
+    const sub = ctx.createOscillator(), subG = ctx.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(28, now);
+    sub.frequency.linearRampToValueAtTime(22, now+5);
+    subG.gain.setValueAtTime(0, now);
+    subG.gain.linearRampToValueAtTime(0.6, now+1.2);
+    subG.gain.setValueAtTime(0.6, now+3.5);
+    subG.gain.linearRampToValueAtTime(0, now+5.2);
+    sub.connect(subG); subG.connect(bus);
+    sub.start(now); sub.stop(now+5.5);
+
+    // LFO tremolo
+    const lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+    lfo.type='sine'; lfo.frequency.value=0.4; lfoG.gain.value=0.18;
+    lfo.connect(lfoG); lfoG.connect(subG.gain);
+    lfo.start(now); lfo.stop(now+5.5);
+
+    // Sawtooth growl through lowpass
+    const mid = ctx.createOscillator(), midG = ctx.createGain(), lp = ctx.createBiquadFilter();
+    mid.type='sawtooth';
+    mid.frequency.setValueAtTime(55, now+0.3);
+    mid.frequency.linearRampToValueAtTime(42, now+5);
+    lp.type='lowpass'; lp.frequency.value=280;
+    midG.gain.setValueAtTime(0, now+0.3);
+    midG.gain.linearRampToValueAtTime(0.12, now+1.5);
+    midG.gain.setValueAtTime(0.12, now+3.8);
+    midG.gain.linearRampToValueAtTime(0, now+5.2);
+    mid.connect(lp); lp.connect(midG); midG.connect(bus);
+    mid.start(now+0.3); mid.stop(now+5.5);
+
+    // Distant vox mechanicus hum
+    const vox = ctx.createOscillator(), voxG = ctx.createGain();
+    vox.type='sine';
+    vox.frequency.setValueAtTime(220, now+0.8);
+    vox.frequency.linearRampToValueAtTime(196, now+2.5);
+    vox.frequency.linearRampToValueAtTime(233, now+4.5);
+    voxG.gain.setValueAtTime(0, now+0.8);
+    voxG.gain.linearRampToValueAtTime(0.04, now+1.6);
+    voxG.gain.setValueAtTime(0.04, now+4.0);
+    voxG.gain.linearRampToValueAtTime(0, now+5.2);
+    vox.connect(voxG); voxG.connect(bus);
+    vox.start(now+0.8); vox.stop(now+5.5);
+
+    // Random metal creak clicks
+    [0.6,1.4,2.1,2.9,3.6,4.3].forEach(t => {
+      noise(now+t, 0.08, 0.08, ctx, bus, 1800);
+      osc('square', 180+Math.random()*80, now+t, 0.07, 0.06, ctx, bus);
+    });
+
+    // Final deep thud
+    osc('sine', 60, now+4.8, 0.4, 0.5, ctx, bus);
+    noise(now+4.8, 0.25, 0.15, ctx, bus, 60);
+  }
+
+  // 2) BUTTON PRESS — grinding gears + bleep burst
+  function playButtonPress() {
+    const ctx = getCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime, bus = mg();
+
+    // Gear grind: rapid noise+click bursts
+    [0,0.025,0.05,0.075,0.1,0.125,0.15].forEach((t,i) => {
+      noise(now+t, 0.022, 0.18-i*0.018, ctx, bus, 600+i*200);
+      osc('square', 900-i*80, now+t, 0.018, 0.12-i*0.012, ctx, bus);
+    });
+
+    // Mechanical clunk
+    osc('sine', 120, now, 0.08, 0.4, ctx, bus);
+    osc('triangle', 80, now+0.01, 0.06, 0.3, ctx, bus);
+    noise(now, 0.06, 0.25, ctx, bus, 80);
+
+    // Fast descending bleep sequence
+    [880,740,660,550,494,415].forEach((f,i) => {
+      osc('square', f, now+0.04+i*0.028, 0.025, 0.09-i*0.01, ctx, bus);
+    });
+
+    // Final high ping
+    osc('sine', 1320, now+0.22, 0.12, 0.07, ctx, bus);
+    osc('sine', 1760, now+0.24, 0.10, 0.05, ctx, bus);
+  }
+
+  // 3) PAUSE — heavy iron gate slam
+  function playPause() {
+    const ctx = getCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime, bus = mg();
+    osc('sine', 55, now, 0.35, 0.7, ctx, bus);
+    osc('sine', 40, now+0.02, 0.3, 0.5, ctx, bus);
+    noise(now, 0.18, 0.4, ctx, bus, 40);
+    for (let i=0; i<4; i++) noise(now+i*0.06, 0.05, 0.15-i*0.025, ctx, bus, 300+i*150);
+    osc('sawtooth', 110, now+0.1, 0.4, 0.08, ctx, bus);
+  }
+
+  // 4) RESUME — systems reactivating
+  function playResume() {
+    const ctx = getCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime, bus = mg();
+    [220,330,440,587,740,880].forEach((f,i) => {
+      osc('square', f, now+i*0.04, 0.035, 0.07, ctx, bus);
+    });
+    osc('sine', 880, now+0.28, 0.25, 0.12, ctx, bus);
+    osc('sine', 1108, now+0.30, 0.22, 0.09, ctx, bus);
+    noise(now+0.28, 0.08, 0.12, ctx, bus, 1200);
+  }
+
+  // 5) RESET / PURGE — system wipe
+  function playReset() {
+    const ctx = getCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime, bus = mg();
+    [880,740,587,440,330,220,110].forEach((f,i) => {
+      osc('sawtooth', f, now+i*0.045, 0.04, 0.07-i*0.006, ctx, bus);
+    });
+    osc('sine', 45, now+0.35, 0.4, 0.5, ctx, bus);
+    noise(now+0.35, 0.2, 0.22, ctx, bus, 50);
+  }
+
+  // ── PREVENT SLEEP (Wake Lock API) ──
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        await navigator.wakeLock.request('screen');
+      }
+    } catch(e) { /* silently fail */ }
+  }
+  requestWakeLock();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+
+  // ── PWA: create manifest.json dynamically ──
+  const manifest = {
+    name: "KillClock",
+    short_name: "KillClock",
+    description: "Warhammer 40K Kill Team tactical clock",
+    start_url: "./",
+    display: "fullscreen",
+    orientation: "portrait",
+    background_color: "#0c0805",
+    theme_color: "#0c0805",
+    icons: [
+      { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  document.getElementById('manifest-link').href = URL.createObjectURL(manifestBlob);
+
+  // ── SERVICE WORKER ──
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+      const CACHE = 'killclock-v1';
+      self.addEventListener('install', e => {
+        e.waitUntil(
+          caches.open(CACHE).then(c => c.addAll(['./', './index.html']))
+        );
+        self.skipWaiting();
+      });
+      self.addEventListener('activate', e => {
+        e.waitUntil(caches.keys().then(keys =>
+          Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+        ));
+        self.clients.claim();
+      });
+      self.addEventListener('fetch', e => {
+        e.respondWith(
+          caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./index.html')))
+        );
+      });
+    `;
+    const swBlob = new Blob([swCode], {type:'text/javascript'});
+    const swUrl  = URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swUrl).catch(() => {});
+  }
+
+  // initial render
+  render();
+</script>
+
+</body>
+</html>
